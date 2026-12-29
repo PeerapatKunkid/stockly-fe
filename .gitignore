@@ -1,0 +1,8 @@
+node_modules
+dist
+# ค่าตั้งค่าส่วนตัว (เช่น เบอร์ PromptPay) ห้าม commit
+.env.local
+.env.*.local
+coverage
+# cache ของ tsc -b
+*.tsbuildinfo

@@ -1,0 +1,17 @@
+/*
+  ฟอนต์ Supermarket (ไฟล์อยู่ที่ public/fonts/supermarket.ttf)
+  - local() = ถ้าเครื่องผู้ใช้ติดตั้งฟอนต์นี้อยู่แล้ว ใช้ตัวในเครื่องเลย ไม่ต้องโหลด
+  - font-display: swap = แสดงด้วยฟอนต์สำรองก่อน โหลดเสร็จแล้วค่อยสลับ (ไม่เห็นหน้าว่าง)
+  - Supermarket มีแค่น้ำหนักเดียว ตัวหนา (600-700) browser จะทำให้หนาขึ้นเอง
+  - unicode-range: เว้นตัว "·" (U+00B7) ไว้ เพราะฟอนต์นี้วาดเป็นตัวอักษรไทยผิดๆ -> ให้ฟอนต์สำรองวาดแทน
+*/
+@font-face {
+  font-family: "Supermarket";
+  src:
+    local("Supermarket"),
+    url("/fonts/supermarket.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00B6, U+00B8-10FFFF;
+}
