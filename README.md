@@ -1,36 +1,36 @@
 # Stockly — Frontend
 
-หน้าเว็บของ **Stockly** ระบบจัดการสต็อกสินค้าแบบหลายคลัง มีแผนที่กรุงเทพฯ และตัวแสดงสินค้าแบบ 3D เขียนด้วย React และ TypeScript
+Web app for **Stockly**, a multi-warehouse inventory management app with a 3D map of Bangkok and a 3D item viewer, built with React and TypeScript. The interface is in Thai.
 
-API อยู่ที่ [stockly-be](https://github.com/PeerapatKunkid/stockly-be) (Go + PostgreSQL)
+The API lives in [stockly-be](https://github.com/PeerapatKunkid/stockly-be) (Go and PostgreSQL).
 
-## ทำอะไรได้บ้าง
+## Features
 
-- **แดชบอร์ด** ตัวเลขสรุป กราฟ 7 วัน สินค้าที่เคลื่อนไหวเยอะ และสัดส่วนตามหมวดหมู่
-- **สินค้าคงคลัง** เพิ่ม แก้ไข ค้นหา รับเข้า เบิกออก และโอนย้ายระหว่างคลัง
-- **สินค้าแบบ 3D** หมุนและซูมได้ ใช้ไฟล์ `.glb` ที่อัปโหลด หรือสร้างจากรูปทรงสำเร็จรูปแล้วแปะรูปสินค้าเป็นฉลาก
-- **แจ้งเตือนใกล้หมด** รวมสินค้าที่ถึงจุดสั่งซื้อ พร้อมตัวเลขบนเมนู
-- **ประวัติ** ดูย้อนหลังทุกครั้งที่ยอดเปลี่ยน
-- **คลังสินค้าและแผนที่** แผนที่กรุงเทพฯ 3D แยกตามเขต เขตที่มีคลังจะยกสูงขึ้น
-- **Export CSV** สินค้าและประวัติ
-- **หน้าสนับสนุนผู้พัฒนา** สร้าง QR พร้อมเพย์ในเบราว์เซอร์
+- **Dashboard** with totals, a 7-day chart, the most active items and a breakdown by category
+- **Inventory** to add, edit and search items, record stock in and out, and transfer between warehouses
+- **3D item viewer** you can rotate and zoom, using an uploaded `.glb` file or a built-in shape with the item's image as its label
+- **Low-stock alerts** listing items at their reorder point, with a count in the menu
+- **History** of every quantity change
+- **Warehouses and map**, a 3D map of Bangkok by district where districts with warehouses are raised
+- **CSV export** for items and history
+- **Support page** that generates a PromptPay QR code in the browser
 
 ## Stack
 
-| ส่วน | ที่ใช้ |
+| Part | Technology |
 | --- | --- |
 | UI | React 19, TypeScript 7 |
 | Build | Vite 8 |
-| Component / style | MUI 9, Emotion |
-| State และ data fetching | Redux Toolkit, RTK Query |
+| Components / styling | MUI 9, Emotion |
+| State and data fetching | Redux Toolkit, RTK Query |
 | Routing | React Router 7 |
 | 3D | three.js, React Three Fiber, drei |
 | Animation | Motion |
-| Test | Vitest, Testing Library |
+| Testing | Vitest, Testing Library |
 
-## เริ่มใช้งาน
+## Getting started
 
-ต้องมี Node.js 22.12 ขึ้นไป และเปิด [stockly-be](https://github.com/PeerapatKunkid/stockly-be) ไว้ที่ `http://localhost:8080` ก่อน
+You need Node.js 22.12 or later, with [stockly-be](https://github.com/PeerapatKunkid/stockly-be) already running at `http://localhost:8080`.
 
 ```bash
 git clone https://github.com/PeerapatKunkid/stockly-fe.git
@@ -40,50 +40,50 @@ npm ci
 npm run dev
 ```
 
-เปิด URL ที่แสดงใน terminal (ปกติคือ `http://localhost:5173`) แล้วเข้าด้วยบัญชี demo `admin` / `admin123`
+Open the URL shown in the terminal (usually `http://localhost:5173`) and sign in with the demo account `admin` / `admin123`.
 
-ตอน dev Vite จะส่ง `/api` และ `/uploads` ต่อไปที่ backend ให้ จึงไม่ติด CORS ถ้านำไป deploy ต้องตั้ง reverse proxy ให้สอง path นี้เอง
+In development, Vite proxies `/api` and `/uploads` to the backend, so CORS is not an issue. A deployed version needs its own reverse proxy for these two paths.
 
 ### Environment variables
 
-ไม่บังคับ ใช้เฉพาะหน้าสนับสนุนผู้พัฒนา ถ้าต้องการใช้ให้คัดลอก `.env.example` เป็น `.env.local`
+These are optional and only used by the support page. To set them, copy `.env.example` to `.env.local`.
 
-| ชื่อ | ใช้ทำอะไร |
+| Name | Purpose |
 | --- | --- |
-| `VITE_PROMPTPAY_ID` | หมายเลขพร้อมเพย์ (ค่านี้จะติดไปใน bundle ที่ผู้ใช้เปิดดูได้) |
-| `VITE_PROMPTPAY_NAME` | ชื่อที่แสดงใต้ QR |
+| `VITE_PROMPTPAY_ID` | PromptPay ID (included in the bundle, so visitors can read it) |
+| `VITE_PROMPTPAY_NAME` | Name shown under the QR code |
 
-### คำสั่ง
+### Scripts
 
-| คำสั่ง | ใช้ทำอะไร |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | เปิด dev server |
-| `npm run build` | ตรวจ type และ build ลง `dist/` |
-| `npm run preview` | เปิดดูไฟล์ที่ build แล้ว |
-| `npm test` | รัน unit test |
-| `npm run test:watch` | รัน test แบบ watch |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm test` | Run the unit tests |
+| `npm run test:watch` | Run the tests in watch mode |
 
-## โครงสร้างโปรเจกต์
+## Project structure
 
 ```
 src/
-├── app/          Redux store และ hooks
-├── components/   component ที่ใช้ร่วมกัน (รวมตัวแสดงสินค้า 3D และ animation)
-├── features/     แยกตามฟีเจอร์ แต่ละอันมีหน้า, API และ test ของตัวเอง
-├── layouts/      โครงหน้าและแถบเมนู
-├── services/     API กลาง และการต่ออายุ token
-├── styles/       ฟอนต์และ animation
-├── test/         ตัวช่วยสำหรับ test
-└── types/        type ที่ใช้ร่วมกัน
+├── app/          Redux store and hooks
+├── components/   shared components, including the 3D item viewer and animations
+├── features/     pages, API endpoints and tests, grouped by feature
+├── layouts/      page layout and navigation
+├── services/     shared API client and token refresh
+├── styles/       fonts and animations
+├── test/         test helpers
+└── types/        shared types
 ```
 
-## จุดที่น่าสนใจในโค้ด
+## Code highlights
 
-- **ต่ออายุ token อัตโนมัติ** access token เก็บใน memory เมื่อหมดอายุจะขอใบใหม่แล้วยิง request เดิมซ้ำ ถ้าหลาย request เจอ 401 พร้อมกันจะ refresh แค่ครั้งเดียว ([baseQueryWithReauth.ts](src/services/baseQueryWithReauth.ts), [refreshAccessToken.ts](src/services/refreshAccessToken.ts))
-- **แผนที่ไม่ใช้ map library** แปลงพิกัดเขตเป็นรูปทรง 3D เอง ([mapGeometry.ts](src/features/warehouses/mapGeometry.ts))
-- **QR พร้อมเพย์** ประกอบข้อความตามมาตรฐาน EMVCo และคำนวณ CRC16 เอง ([promptpay.ts](src/features/donate/promptpay.ts))
+- **Automatic token refresh:** the access token is kept in memory. When it expires, the app gets a new one and retries the original request. If several requests get a 401 at once, only one refresh is sent ([baseQueryWithReauth.ts](src/services/baseQueryWithReauth.ts), [refreshAccessToken.ts](src/services/refreshAccessToken.ts)).
+- **A map without a map library:** district coordinates are converted directly into 3D shapes ([mapGeometry.ts](src/features/warehouses/mapGeometry.ts)).
+- **PromptPay QR codes:** the EMVCo payload and CRC16 checksum are built from scratch ([promptpay.ts](src/features/donate/promptpay.ts)).
 
-## เครดิต
+## Credits
 
-- ข้อมูลเขตกรุงเทพฯ: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0
-- ฟอนต์ Supermarket: © Chatnarong Jingsuphatada
+- Bangkok district data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0
+- Supermarket font: © Chatnarong Jingsuphatada
